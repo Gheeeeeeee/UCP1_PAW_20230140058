@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Daftar Buku</title>
+  <style>
+    form.inline { display: inline; }
+    .edit-form { margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Daftar Buku Perpustakaan</h1>
+
+  <!-- Pesan sukses -->
+  <% if (typeof query !== 'undefined' && query.message) { %>
+    <p style="color: green;"><%= query.message %></p>
+  <% } %>
+
+  <!-- Form Tambah Buku -->
+  <form action="/books" method="POST" class="edit-form">
+    <input type="text" name="title" placeholder="Judul" required>
+    <input type="text" name="author" placeholder="Penulis" required>
+    <input type="number" name="year" placeholder="Tahun" required>
+    <button type="submit">Tambah Buku</button>
+  </form>
+
+  <ul>
+    <% books.forEach(function(book) { %>
+      <li>
+        <% if (editId && editId == book.id) { %>
+          <!-- Form Edit Buku -->
+          <form action="/books/<%= book.id %>?_method=PUT" method="POST" class="edit-form">
+            <input type="text" name="title" value="<%= book.title %>" required>
+            <input type="text" name="author" value="<%= book.author %>" required>
+            <input type="number" name="year" value="<%= book.year %>" required>
+            <button type="submit">Simpan</button>
+            <a href="/books">Batal</a>
+          </form>
+        <% } else { %>
+          <strong><%= book.title %></strong> - <%= book.author %> (<%= book.year %>)
+          <!-- Tombol Edit -->
+          <a href="/books?edit=<%= book.id %>">Edit</a>
+          <!-- Tombol Hapus -->
+          <form action="/books/<%= book.id %>?_method=DELETE" method="POST" class="inline">
+            <button type="submit" onclick="return confirm('Yakin hapus buku ini?')">Hapus</button>
+          </form>
+        <% } %>
+      </li>
+    <% }); %>
+  </ul>
+
+  <a href="/">Kembali ke Beranda</a>
+</body>
+</html>
